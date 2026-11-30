@@ -63,6 +63,8 @@ packagebehaviorguardian:
       - files.pythonhosted.org
       - repo1.maven.org
       - repo.maven.apache.org
+      - plugins.gradle.org
+      - plugins-artifacts.gradle.org
     # SilicaProxy instance(s) allowed as callback targets. Empty = every check is refused (fail closed).
     allowed-callback-hosts: ${PACKAGEBEHAVIORGUARDIAN_CALLBACK_HOSTS:}
 

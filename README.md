@@ -136,7 +136,7 @@ Main properties, under `packagebehaviorguardian.*` — every other one is docume
 |---|---|---|
 | `security.api-key` / `report-api-key` | `PACKAGEBEHAVIORGUARDIAN_API_KEY` / `_REPORT_API_KEY` | — (blank = refused) |
 | `intake.allowed-callback-hosts` | `PACKAGEBEHAVIORGUARDIAN_CALLBACK_HOSTS` | empty = every check refused |
-| `intake.allowed-artifact-hosts` | — | npm, PyPI, Maven Central |
+| `intake.allowed-artifact-hosts` | — | npm, PyPI, Maven Central, Gradle Plugin Portal |
 | `queue.concurrency` | `PACKAGEBEHAVIORGUARDIAN_QUEUE_CONCURRENCY` | `4` |
 | `analysis.high-weight` / `medium-weight` / `block-threshold` | `PACKAGEBEHAVIORGUARDIAN_HIGH_WEIGHT` / `_MEDIUM_WEIGHT` / `_BLOCK_THRESHOLD` | `40` / `20` / `60` (same on every instance) |
 | `analysis.rule-set-version` | — | `2` (bump to re-analyze) |
