@@ -6,14 +6,49 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 The application jar bundles third-party libraries under permissive licenses, checked at build
 time against config/allowed-licenses.json (./gradlew checkLicense), notably:
   - Spring Boot, Spring Framework, Micrometer, Flyway, HikariCP (Apache-2.0)
-  - Jackson (Apache-2.0)
+  - Jackson, ShedLock (Apache-2.0)
   - ASM (BSD-3-Clause)
+  - Eclipse JGit (EDL-1.0, i.e. BSD-3-Clause)
   - PostgreSQL JDBC driver (BSD-2-Clause)
   - JSpecify (Apache-2.0)
 
-The container image additionally installs, as separate executables that are never linked to
-this code:
-  - GuardDog (Datadog, Apache-2.0) and its Python dependencies, including pygit2
-    (GPL-2.0 with linking exception)
-  - malcontent (Chainguard, Apache-2.0), run with --third-party=false: third-party YARA rules
-    under other licenses are not used unless a deployment enables them knowingly.
+The container image additionally redistributes the components below. The scanners are separate
+executables, never linked to this code. License texts: licenses/ in the source repository,
+/usr/share/doc/packagebehaviorguardian/licenses/ in the image.
+
+GuardDog 3.2.0 (Apache-2.0)
+  Datadog guarddog, Copyright [2022-Present] Datadog, Inc.
+  This product includes software developed at Datadog (https://www.datadoghq.com/).
+  Its Python dependencies are listed in docker/guarddog-requirements.txt, all under permissive
+  licenses except:
+  - pygit2 1.18.2 (GPL-2.0 with linking exception)
+  - certifi (MPL-2.0)
+  yara-python (Apache-2.0) includes YARA (BSD-3-Clause).
+
+malcontent 1.28.0 (Chainguard, Apache-2.0), unmodified binary
+  It includes YARA-X (BSD-3-Clause) and other Go modules, listed in its go.mod.
+  The binary also embeds third-party YARA rules under their own licenses. They are therefore
+  distributed with the image, although the service does not load them by default
+  (--third-party=false; a deployment can enable them with third-party-rules):
+  - Elastic protections-artifacts: Elastic License 2.0, which is not an open source license and
+    forbids, among others, providing the rules to third parties as a hosted or managed service
+  - bartblaze, Huntress, InQuest: MIT
+  - JPCERT/CC: BSD-3-Clause
+  - GuardDog: Apache-2.0
+  - TTC-CERT: upstream states no license
+  - YARA-Forge: a collection under mixed licenses (Detection Rule License 1.1, Apache-2.0, MIT,
+    BSD, GPL-3.0 and others), some sources having no license set; the license of each source is in
+    licenses/malcontent/rules/YARAForge.txt
+
+Java runtime: BellSoft Liberica JRE 25 (GPL-2.0 with Classpath Exception), reduced with jlink.
+  Its license texts are in /opt/jre/legal.
+
+Operating system: BellSoft Alpaquita Linux (glibc) packages, under their own licenses, among them
+  BusyBox and apk-tools (GPL-2.0), glibc (LGPL), libgit2 (GPL-2.0 with linking exception), readline
+  (GPL-3.0-or-later), Python (PSF-2.0) and OpenSSL (Apache-2.0).
+
+Source code of the copyleft components, from their publishers:
+  - pygit2: https://pypi.org/project/pygit2/1.18.2/#files
+  - libgit2: https://github.com/libgit2/libgit2
+  - certifi: https://github.com/certifi/python-certifi
+  - Alpaquita Linux packages and Liberica JRE: https://bell-sw.com/
