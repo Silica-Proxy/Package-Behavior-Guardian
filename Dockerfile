@@ -149,6 +149,10 @@ COPY --link --from=builder /app/extracted/spring-boot-loader/ /app/
 COPY --link --from=builder /app/extracted/snapshot-dependencies/ /app/
 COPY --link --from=builder /app/extracted/application/ /app/
 
+# License texts of everything the image redistributes
+COPY --link LICENSE NOTICE /usr/share/doc/packagebehaviorguardian/
+COPY --link licenses/ /usr/share/doc/packagebehaviorguardian/licenses/
+
 USER appuser
 
 EXPOSE 8101

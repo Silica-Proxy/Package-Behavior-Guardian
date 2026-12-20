@@ -171,7 +171,7 @@ Replicas are identical and stateless (queue in PostgreSQL, `SKIP LOCKED`), so th
 
 Give the containers no network access beyond PostgreSQL, the registries and SilicaProxy.
 
-**Licenses** — `./gradlew check` verifies every dependency license (`config/allowed-licenses.json`). malcontent always runs with `--third-party=false`. See `NOTICE`.
+**Licenses** — `./gradlew check` verifies every dependency license (`config/allowed-licenses.json`). malcontent runs with `--third-party=false` by default, but its binary still embeds third-party YARA rules, some under restrictive licenses or none. See `NOTICE` and `licenses/`, both also in the image under `/usr/share/doc/packagebehaviorguardian/`. Update them when bumping malcontent, GuardDog or pygit2.
 
 ---
 
